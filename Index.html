@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIKI & FRIENDS - Private Studio</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;background:#fff0f5;text-align:center;padding:10px;margin:0}
+#stage{width:100%;max-width:320px;height:360px;background:linear-gradient(#87CEEB,#fff);margin:auto;border-radius:20px;position:relative;border:4px solid #ff4d6d;overflow:hidden}
+button{padding:12px;margin:5px;border:none;border-radius:12px;background:#ff4d6d;color:white;font-size:15px;cursor:pointer}
+button.green{background:#00b894}
+button.blue{background:#0984e3}
+</style>
+</head>
+<body>
+<h1>🌈 KIKI & FRIENDS</h1>
+<p>Private Studio - LOCKED CHARACTER KIKI-001<br>Same Kiki Every Video</p>
+
+<div id="stage">
+<div style="width:170px;height:170px;background:#ffdbac;border-radius:50%;position:absolute;left:50%;margin-left:-85px;top:80px"></div>
+<div style="width:170px;height:55px;background:#222;position:absolute;left:50%;margin-left:-85px;top:65px;border-radius:50% 50% 0 0"></div>
+<div style="width:26px;height:36px;background:white;border-radius:50%;position:absolute;left:30%;top:120px;border:2px solid black"><div style="width:12px;height:12px;background:black;border-radius:50%;margin:12px auto"></div></div>
+<div style="width:26px;height:36px;background:white;border-radius:50%;position:absolute;left:60%;top:120px;border:2px solid black"><div style="width:12px;height:12px;background:black;border-radius:50%;margin:12px auto"></div></div>
+<div style="width:55px;height:22px;background:#ff6b6b;border-radius:0 0 25px 25px;position:absolute;left:50%;margin-left:-27px;top:195px" id="mouth"></div>
+<div style="width:90px;height:70px;background:#ff4d6d;position:absolute;left:50%;margin-left:-45px;top:250px;border-radius:20px;color:white;padding-top:10px">KIKI</div>
+<h3 id="scene" style="position:absolute;top:25px;width:100%">Hello! I am Kiki!</h3>
+</div>
+
+<br>
+<button class="green" onclick="playShow()">▶️ PLAY FULL SHOW</button><br>
+<button onclick="playEpisode('ABC')">▶️ Episode 1 - ABC</button><br>
+<button onclick="playEpisode('123')">▶️ Episode 2 - 123</button><br>
+<button onclick="playEpisode('Colors')">▶️ Episode 3 - Colors</button><br>
+<button class="blue" onclick="dance()">💃 Dance</button><br>
+<button onclick="postToYoutube()">📤 Post To YouTube</button>
+
+<script>
+function speak(t){
+  document.getElementById("scene").innerText=t;
+  if(!('speechSynthesis' in window)){ return; }
+  speechSynthesis.cancel();
+  let u=new SpeechSynthesisUtterance(t);
+  u.rate=0.9; u.pitch=1.4;
+  speechSynthesis.speak(u);
+}
+function dance(){
+  let k=document.getElementById("stage");
+  k.style.transition="0.3s";
+  let c=0;
+  let i=setInterval(()=>{
+    k.style.transform = c%2==0 ? "translateX(-8px)" : "translateX(8px)";
+    c++; if(c>10){clearInterval(i); k.style.transform="";}
+  },300);
+}
+function playEpisode(type){
+  if(type=='ABC') speak("Hello! I am Kiki! Same Kiki every time! Let us learn A B C! A B C D E F G!");
+  if(type=='123') speak("Hello! I am Kiki! Let us count One Two Three Four Five!");
+  if(type=='Colors') speak("Hello! I am Kiki! Red Yellow Blue Green! Beautiful colors!");
+}
+function playShow(){
+  dance();
+  setTimeout(()=>speak("Hello friends! Welcome to Kiki and Friends! I am Kiki! Let us sing and learn together!"),500);
+  setTimeout(()=>{dance(); speak("A B C D E F G! Come and sing with me!");},6000);
+  setTimeout(()=>{dance(); speak("One two three! Counting is fun!");},13000);
+  setTimeout(()=>speak("Thank you for watching Kiki and Friends! Please like and subscribe! Bye bye!"),20000);
+}
+function postToYoutube(){
+  window.open("https://www.youtube.com/upload", "_blank");
+}
+</script>
+</body>
+  </html>
